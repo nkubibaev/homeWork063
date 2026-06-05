@@ -19,7 +19,7 @@ const App = () => {
                     <Route path="/" element={<Posts /> } />
                     <Route path="/new-post" element={<AddPost />} />
                     <Route path="/edit-post/:id" element={<EditPost />} />
-                    <Route path="/post/:id" element={<PostDetails />} />
+                    <Route path="/posts/:id" element={<PostDetails />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/contacts" element={<Contacts />} />
                 </Routes>
