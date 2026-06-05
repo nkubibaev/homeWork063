@@ -7,7 +7,7 @@ const ToolBar = () => {
             <Container maxWidth="xl">
                 <Toolbar disableGutters>
                     <Typography variant="h5" sx={{ flexGrow: 1 }}>
-                        Blog
+                       My Blog
                     </Typography>
 
                     <Box sx={{ display: "flex", gap: 1 }}>

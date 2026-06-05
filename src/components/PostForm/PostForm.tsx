@@ -6,12 +6,14 @@ import type {PostType} from "../../types.ts";
 interface Props {
     onSubmit: (post: PostType) => void;
     loading?: boolean;
+    existingPost?: PostType;
+    isEdit?: boolean;
 }
 
-const PostForm = ({ onSubmit, loading }: Props) => {
-    const [post, setPost] = useState<PostType>({
-        title: "",
+const  PostForm = ({ onSubmit, loading, existingPost, isEdit = false }: Props) => {
+    const [post, setPost] = useState<PostType>(existingPost ? existingPost : {
         datetime: "",
+        title: "",
         info: ""
     });
 
@@ -27,7 +29,18 @@ const PostForm = ({ onSubmit, loading }: Props) => {
     const submitForm = (e: SubmitEvent<HTMLFormElement> ) => {
         e.preventDefault();
 
-        onSubmit(post);
+        const currentDate = new Date().toLocaleString("ru-RU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+        });
+
+        onSubmit({
+            ...post,
+            datetime: currentDate,
+        });
     };
 
     return (
@@ -53,16 +66,9 @@ const PostForm = ({ onSubmit, loading }: Props) => {
                     value={post.info}
                     required
                 />
-                <TextField
-                    id="date"
-                    label="Date"
-                    variant="outlined"
-                    name="datetime"
-                    onChange={changePost}
-                    value={post.datetime}
-                />
+
                 <Button type="submit" variant="contained" disabled={loading}>
-                    {loading ? "Adding..." : "Add"}
+                    {isEdit ? "Edit" : "Add"}
                 </Button>
 
             </Stack>
