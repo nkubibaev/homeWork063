@@ -6,6 +6,7 @@ import {useEffect, useState} from "react";
 import type {PostType} from "../../types.ts";
 import axiosApi from "../../axiosApi.ts";
 import Spinner from "../../components/Spinner/Spinner.tsx";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 
 const PostDetails = () => {
     const { id } = useParams();
@@ -47,16 +48,31 @@ const PostDetails = () => {
     if (loading) return <Spinner />;
 
     return post && (
-        <Card>
+        <Card
+            sx={{
+                maxWidth: 900,
+                mt: 5,
+                mx: "auto",
+                borderRadius: 4,
+                backgroundColor: "rgba(255,255,255,0.92)",
+                boxShadow: "0 12px 30px rgba(0,0,0,0.12)",
+            }}
+        >
             <CardContent>
-                <Typography variant="h3">{post.title}</Typography>
-
-                <Typography variant="caption" color="text.secondary">
-                    {post.datetime}
-                </Typography>
-
+                <Typography variant="h3" sx={{ mb: 1 }}>{post.title}</Typography>
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 2,
+                    }}
+                >
+                    <AccessTimeIcon color="primary" />
+                    <Typography variant="caption" color="text.secondary">
+                        {post.datetime}
+                    </Typography>
+                </Box>
                 <Typography sx={{ my: 4 }}>{post.info}</Typography>
-
                 <Box sx={{ display: "flex", gap: 2 }}>
                     <Button
                         onClick={removePost}
@@ -66,7 +82,6 @@ const PostDetails = () => {
                     >
                         Delete
                     </Button>
-
                     <Button
                         component={NavLink}
                         to={`/edit-post/${id}`}

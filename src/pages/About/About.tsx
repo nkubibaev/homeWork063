@@ -4,7 +4,14 @@ import ArrowRightIcon from '@mui/icons-material/ArrowRight';
 const About = () => {
     return (
         <Box sx={{ maxWidth: 900, mx: "auto", mt: 4 }}>
-            <Card elevation={4}>
+            <Card
+                elevation={4}
+                sx={{
+                    borderRadius: 4,
+                    backgroundColor: "rgba(255,255,255,0.92)",
+                    boxShadow: "0 12px 30px rgba(0,0,0,0.12)",
+                }}
+            >
                 <CardContent>
                     <Typography
                         variant="h3"

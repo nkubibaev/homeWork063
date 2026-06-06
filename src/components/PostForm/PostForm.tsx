@@ -45,7 +45,17 @@ const  PostForm = ({ onSubmit, loading, existingPost, isEdit = false }: Props) =
 
     return (
         <form onSubmit={submitForm}>
-            <Stack spacing={2} sx={{ width: "50%", margin: "0 auto" }}>
+            <Stack
+                spacing={2}
+                sx={{
+                    width: "50%",
+                    margin: "0 auto",
+                    p: 4,
+                    borderRadius: 4,
+                    backgroundColor: "rgba(255,255,255,0.9)",
+                    boxShadow: 5,
+                }}
+            >
                 <TextField
                     id="title"
                     label="Title"
@@ -67,7 +77,17 @@ const  PostForm = ({ onSubmit, loading, existingPost, isEdit = false }: Props) =
                     required
                 />
 
-                <Button type="submit" variant="contained" disabled={loading}>
+                <Button
+                    type="submit"
+                    variant="contained"
+                    disabled={loading}
+                    sx={{
+                        py: 1.3,
+                        borderRadius: 3,
+                        fontWeight: 700,
+                        background: "linear-gradient(90deg, #1565c0, #7b1fa2)",
+                    }}
+                >
                     {isEdit ? "Edit" : "Add"}
                 </Button>
 
